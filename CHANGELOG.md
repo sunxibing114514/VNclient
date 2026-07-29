@@ -1,3 +1,30 @@
+
+# v1.3.5 Changelog
+ 
+## 感谢issue#1
+
+## 新功能
+ 
+- VN 详情页加入列表时显示历史评分 — 若该 VN 之前已加入某列表, 显示原列表评分/状态
+​
+- 搜索高级筛选新增「按贝叶斯评分排序」 — 使用 VNDB 官方 Bayesian Rating 字段
+​
+- 角色高级搜索整合到搜索界面
+​
+- 我的列表界面高级筛选 — 与搜索界面一致的语言/平台/发行时间/评分/标签/开发商筛选
+​
+- 完整中/英/日三语本地化 — 补全翻译, 设置页新增日文选项
+​
+- 首页「今日生日」区块 — 横向卡片展示当日生日角色图片与名字
+ 
+## 优化
+ 
+- 刚刚发布和即将发布
+ 
+## 通用
+ 
+- 版本号升级至 1.3.5+10
+
 # VNDB Client v1.3.4 Changelog
 
 ## 新功能
@@ -61,8 +88,6 @@
 top-level filter is "search", or an "and" with at most one "search"`:
 
 - 在 `BaseEndpoint.query()` 中统一校验: 当请求 `searchrank` 排序但过滤器不满足
-  VNDB 约束 (顶层为 `search` 或仅含一个 `search` 的 `and`) 时, 自动回退到该
-  端点的默认排序, 避免触发 400 错误.
 - 各端点新增 `defaultSort`: VN→`title`, Character/Producer/Staff/Tag/Trait→
   `name`, Release→`released`.
 - 影响范围: 搜索页全部 7 种目标、角色高级筛选列表、Staff 列表、各端点
@@ -88,6 +113,8 @@ top-level filter is "search", or an "and" with at most one "search"`:
 - 点击进入消息中心页面, 列出所有 Producer 新作品通知 (制作商名、作品标题、
   发行日期), 支持点击跳转到 VN 详情, 以及单条删除 / 全部清除.
 
+
+# VNDB Client v1.3.0 Changelog
 
 ## 版本
 
