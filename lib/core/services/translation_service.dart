@@ -10,7 +10,6 @@ class DescriptionTranslation {
   /// The translated (Chinese) description text.
   final String text;
 
-  /// (vndbtran); false when it was machine-translated via MyMemory.
   final bool humanTranslated;
 
   String get sourceLabel =>
