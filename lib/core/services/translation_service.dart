@@ -10,7 +10,6 @@ class DescriptionTranslation {
   /// The translated (Chinese) description text.
   final String text;
 
-  /// True when the text came from the community human-translation mirror
   /// (vndbtran); false when it was machine-translated via MyMemory.
   final bool humanTranslated;
 
@@ -22,7 +21,6 @@ class VndbtranService {
   VndbtranService()
       : _dio = Dio(
           BaseOptions(
-            baseUrl: 'https://the-translation-mirror',
             connectTimeout: const Duration(seconds: 15),
             receiveTimeout: const Duration(seconds: 30),
             headers: {'Accept': 'application/json'},
@@ -31,11 +29,8 @@ class VndbtranService {
 
   final Dio _dio;
 
-  /// Number of VNs stored per JSON shard.
   static const int perShard = 500;
 
-  /// shard index -> parsed entries (keyed by numeric VN id), or null when the
-  /// shard is known to be unavailable (404 / network error).
   final Map<int, Map<String, String>?> _shardCache = {};
 
   /// vn id (e.g. "v17") -> cached hit translation.
@@ -48,7 +43,6 @@ class VndbtranService {
   }
 
   /// Looks up the community human translation for [vnId].
-  /// Returns null when the VN is not present in the mirror.
   Future<String?> lookup(String vnId) async {
     final n = _vnNumber(vnId);
     if (n == null) return null;
@@ -129,9 +123,6 @@ class TranslationService {
 
   /// Translates a VN description to Chinese.
   ///
-  /// First consults the community human-translation mirror (vndbtran, 500
-  /// VNs per JSON shard); when the VN isn't found there, falls back to
-  /// machine translation via MyMemory. The human-translation mirror holds
   /// Chinese text, so it is only consulted when [useHumanTranslation] is
   /// true — i.e. when the app language is set to Chinese.
   Future<DescriptionTranslation> translateVnDescription(
