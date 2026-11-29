@@ -87,9 +87,7 @@
 修复 `VndbApiException(400): "searchrank" sort is only available when the
 top-level filter is "search", or an "and" with at most one "search"`:
 
-- 在 `BaseEndpoint.query()` 中统一校验: 当请求 `searchrank` 排序但过滤器不满足
-- 各端点新增 `defaultSort`: VN→`title`, Character/Producer/Staff/Tag/Trait→
-  `name`, Release→`released`.
+- 在 `BaseEndpoint.query()` 中统一校验: 当请求 `searchrank` 排序但过滤器不满足 VNDB 约束时, 自动回退到该端点的默认排序, 避免 400.
 - 影响范围: 搜索页全部 7 种目标、角色高级筛选列表、Staff 列表、各端点
   `search()`/`list()` 方法, 均在无搜索词或仅使用高级筛选时正确工作.
 
